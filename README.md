@@ -30,30 +30,55 @@
 ```text
                       YIBAIKAISHUI
                            │
-           AI-Native Tools & Production Kits
+          Tools with a machine-readable contract
                            │
-      ┌────────────────────┴──────────────────┐
-      │                                       │
-  Security & Workflow          CLI Scaffolding
-      │                                       │
-   exposur                     fastgen-cli
-   dsh-fix                     springboot-cli
+      ┌────────────────────┴────────────────────┐
+       │                                         │
+  Recon & Security                        Proxy & Runtime
+       │                                         │
+  exposur                              PoolX
+  basic-info-collector                        │
+                            Browser & Notes  │   CLI Scaffolding
+                                     │       │         │
+                        domain-lock-pin      │   fastgen-cli
+                     download-provenance      │   springboot-generator-cli
+                   obsidian-journal-distiller
 ```
 
-目前开源工具与产品套件主要围绕两条线展开：
+目前开源工具与产品套件主要围绕四条线展开：
 
-### 1. Security & Dev Workflow（安全引擎与效率工具）
+### 1. Recon & Security（授权范围内的资产发现）
 
 | 产品 | 定位 | 核心能力与技术栈 |
 | --- | --- | --- |
 | [**exposur**](https://github.com/YIbaikaishui/exposur) | 面向 AI Agent 的 Web 供给面发现引擎 | Go 1.23+ · 内置约 130 条高价值模式，返回 `severity / confidence / evidence / next_steps` 与 JSON Lines 输出契约，管道即用 |
-| [**dsh-vscode-electron-run-as-node**](https://github.com/YIbaikaishui/dsh-vscode-electron-run-as-node) | Electron 启动故障根因分析与修复方案 | 定位并解决 Windows 下 `ELECTRON_RUN_AS_NODE=1` 污染导致 VS Code 只弹终端不开窗口的问题 |
+| [**basic-info-collector**](https://github.com/YIbaikaishui/basic-info-collector) | 一次命令收齐一个目标的公开事实 | Python · 网站 / DNS / Whois / IP-ASN / TLS 证书 / 手机号 / 账号存在性，统一 JSON 输出；零 API key，105 条测试覆盖 |
 
-> **安全边界**：`exposur` 仅限用于你拥有合法授权的目标（授权渗透测试、自有资产盘点），严禁对未授权目标使用。
+> **安全边界**：`exposur` 与 `basic-info-collector` 仅限用于你拥有合法授权的目标（授权渗透测试、自有资产盘点），严禁对未授权目标使用；两者都只做公开信息聚合，不含泄露库、暴力破解与验证码绕过。
 
 ---
 
-### 2. CLI Scaffolding（AI 友好的项目生成器）
+### 2. Proxy & Runtime（代理池控制面）
+
+| 产品 | 定位 | 核心能力与技术栈 |
+| --- | --- | --- |
+| [**PoolX**](https://github.com/YIbaikaishui/PoolX) | 把 Clash/Mihomo 节点组织成可复用代理池的控制面板 | Go + Gin + GORM / React · 配置文件或订阅导入节点、池化与多端口绑定、负载均衡 / 自动回退 / 延迟择优、内置 zashboard；当前仅支持 Mihomo 核心 |
+
+> 沿用 Grok2API（MIT，Chenyme）与 Foam 脚手架（MIT，Arctel）的骨架，代理池领域层为自研，署名见仓库 NOTICE。
+
+---
+
+### 3. Browser & Notes Extensions（浏览器与笔记插件）
+
+| 产品 | 定位 | 核心能力与技术栈 |
+| --- | --- | --- |
+| [**domain-lock-pin**](https://github.com/YIbaikaishui/domain-lock-pin) | 让钉住的标签页永远待在自己的站点上 | Chrome MV3 · 跨域跳转自动回弹并在新标签页打开，子域规则与 SSO 白名单，纯本地无网络请求 |
+| [**download-provenance**](https://github.com/YIbaikaishui/download-provenance) | 记住每个下载文件是从哪个页面来的 | Chrome MV3 · 来源页 URL / 标题 / 上下文片段 + 自定义备注与标签，本地存储，无后端无遥测 |
+| [**obsidian-journal-distiller**](https://github.com/YIbaikaishui/obsidian-journal-distiller) | 把近期日记蒸馏成一篇主题摘要 | Obsidian 插件 · 支持任意 OpenAI 兼容接口或本地 `claude -p`，输出按主题分组并回链到原始笔记 |
+
+---
+
+### 4. CLI Scaffolding（AI 友好的项目生成器）
 
 | 产品 | 定位 | 核心能力与技术栈 |
 | --- | --- | --- |
@@ -65,12 +90,17 @@
 ## Try in 30 Seconds
 
 ```bash
+# 收集一个域名的公开事实（JSON 直接进管道）
+pip install requests python-whois
+python cli.py collect dns example.com
+
 # 快速体验 FastAPI 模块化脚手架
 pip install fastgen-cli
 uvx fastgen-cli make module
 ```
 
 - **Agent 安全盘点**：查看 [exposur](https://github.com/YIbaikaishui/exposur) 的 JSON Lines 输出契约
+- **代理池面板**：`cp config.example.yaml config.yaml && docker compose up -d`（见 [PoolX](https://github.com/YIbaikaishui/PoolX)）
 
 ---
 
@@ -80,6 +110,10 @@ uvx fastgen-cli make module
 
 <p align="center">
   <a href="https://github.com/YIbaikaishui/exposur">exposur</a>
+  ·
+  <a href="https://github.com/YIbaikaishui/basic-info-collector">basic-info-collector</a>
+  ·
+  <a href="https://github.com/YIbaikaishui/PoolX">PoolX</a>
   ·
   <a href="https://github.com/YIbaikaishui/fastgen-cli">fastgen-cli</a>
   ·
