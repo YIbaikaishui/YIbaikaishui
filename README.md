@@ -32,17 +32,15 @@
                            │
            AI-Native Tools & Production Kits
                            │
-      ┌────────────────────┼────────────────────┐
-      │                    │                    │
-  Security             Scaffolding          Starters &
-  & Workflow            & Dev CLI           Interactive
-      │                    │                    │
-   exposur             fastgen-cli          hono-template
-   dsh-fix             springboot-cli       nest-template
-                       fastgen-layouts      tidal-arena
+      ┌────────────────────┴──────────────────┐
+      │                                       │
+  Security & Workflow          CLI Scaffolding
+      │                                       │
+   exposur                     fastgen-cli
+   dsh-fix                     springboot-cli
 ```
 
-目前开源工具与产品套件主要围绕三条线展开：
+目前开源工具与产品套件主要围绕两条线展开：
 
 ### 1. Security & Dev Workflow（安全引擎与效率工具）
 
@@ -60,19 +58,7 @@
 | 产品 | 定位 | 核心能力与技术栈 |
 | --- | --- | --- |
 | [**fastgen-cli**](https://github.com/YIbaikaishui/fastgen-cli) | NestJS 风格的 FastAPI 模块管理器 | Rust · 支持 `pip install fastgen-cli` / `uvx fastgen-cli make module`，管理垂直切片模块与自动路由挂载 |
-| [**fastgen-layout-advanced**](https://github.com/YIbaikaishui/fastgen-layout-advanced) | 生产级 FastAPI 架构模板 | Python · `src` 布局、Async SQLAlchemy 2.0、Alembic、pytest（另有 [basic](https://github.com/YIbaikaishui/fastgen-layout-basic) 与 [auth](https://github.com/YIbaikaishui/fastgen-layout-auth) 变体） |
 | [**springboot-generator-cli**](https://github.com/YIbaikaishui/springboot-generator-cli) | 编译安全、AI 友好的 Spring Boot 脚手架 | TypeScript · 面向 Spring Boot 3.5.x / Java 21，内置 DDD 与 Modulith 目录规范及可安装 Codex Skill |
-
----
-
-### 3. Production Starters & Interactive WebGL（全栈模板与互动实验）
-
-| 产品 | 定位 | 核心能力与技术栈 |
-| --- | --- | --- |
-| [**hono-template**](https://github.com/YIbaikaishui/hono-template) | 高性能后端 API 模板 | TypeScript · Bun + Hono + PostgreSQL (Drizzle ORM) + Redis |
-| [**nest-template**](https://github.com/YIbaikaishui/nest-template) | 全栈后台起手式 | NestJS + Vue 3 · 内置鉴权、用户管理、TypeORM、PostgreSQL、JWT 与 Swagger |
-| [**vue-shadcn-taildindcss-tauri**](https://github.com/YIbaikaishui/vue-shadcn-taildindcss-tauri) | 跨平台桌面应用启动模板 | Vue 3 + Vite + Tailwind CSS v4 + Tauri v2 + shadcn-vue（另有纯前端 [vue3-vite-template](https://github.com/YIbaikaishui/vue3-vite-template)） |
-| [**TIDAL ARENA 潮汐场**](https://yibaikaishui.github.io/tidal-arena/) | 8 万人专业足球场 WebGL 三维演示 | Three.js 纯静态应用 · 支持第一人称漫游、疏散演练与徽章收集（[源码仓库](https://github.com/YIbaikaishui/tidal-arena)） |
 
 ---
 
@@ -84,7 +70,6 @@ pip install fastgen-cli
 uvx fastgen-cli make module
 ```
 
-- **在线试玩 3D 球场**：[yibaikaishui.github.io/tidal-arena](https://yibaikaishui.github.io/tidal-arena/)
 - **Agent 安全盘点**：查看 [exposur](https://github.com/YIbaikaishui/exposur) 的 JSON Lines 输出契约
 
 ---
