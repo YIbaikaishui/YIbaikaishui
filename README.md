@@ -38,8 +38,8 @@
   & Workflow            & Dev CLI           Interactive
       │                    │                    │
    exposur             fastgen-cli          hono-template
-   DevDock             springboot-cli       nest-template
-   dsh-fix             fastgen-layouts      tidal-arena
+   dsh-fix             springboot-cli       nest-template
+                       fastgen-layouts      tidal-arena
 ```
 
 目前开源工具与产品套件主要围绕三条线展开：
@@ -49,7 +49,6 @@
 | 产品 | 定位 | 核心能力与技术栈 |
 | --- | --- | --- |
 | [**exposur**](https://github.com/YIbaikaishui/exposur) | 面向 AI Agent 的 Web 供给面发现引擎 | Go 1.23+ · 内置约 130 条高价值模式，返回 `severity / confidence / evidence / next_steps` 与 JSON Lines 输出契约，管道即用 |
-| [**DevDock**](https://github.com/YIbaikaishui/DevDock) | Windows 本地开发项目管理器 | Go · CLI-first 工作流，轻量管理本地多项目环境与日常启动 |
 | [**dsh-vscode-electron-run-as-node**](https://github.com/YIbaikaishui/dsh-vscode-electron-run-as-node) | Electron 启动故障根因分析与修复方案 | 定位并解决 Windows 下 `ELECTRON_RUN_AS_NODE=1` 污染导致 VS Code 只弹终端不开窗口的问题 |
 
 > **安全边界**：`exposur` 仅限用于你拥有合法授权的目标（授权渗透测试、自有资产盘点），严禁对未授权目标使用。
