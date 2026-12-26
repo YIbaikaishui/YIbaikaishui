@@ -4,7 +4,7 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/Focus-Agent--Ready%20Tools-171817?style=flat-square&labelColor=d8ff47&color=171817" alt="Agent-Ready Tools" />
-  <img src="https://img.shields.io/badge/Stack-Go%20%C2%B7%20Rust%20%C2%B7%20TypeScript-171817?style=flat-square&labelColor=b8c9ff&color=171817" alt="Tech Stack" />
+  <img src="https://img.shields.io/badge/Stack-Go%20%C2%B7%20Python%20%C2%B7%20Rust%20%C2%B7%20TypeScript-171817?style=flat-square&labelColor=b8c9ff&color=171817" alt="Tech Stack" />
   <img src="https://img.shields.io/badge/Built%20For-CLI%20%26%20Full--Stack-171817?style=flat-square&labelColor=5eead4&color=171817" alt="CLI and Full-Stack" />
   <img src="https://komarev.com/ghpvc/?username=YIbaikaishui&label=Profile%20views&color=fbbf24&style=flat-square" alt="Profile views" />
 </p>
@@ -45,14 +45,14 @@
                    obsidian-journal-distiller
 ```
 
-目前开源工具与产品套件主要围绕四条线展开：
+目前开源工具与产品套件主要围绕四条工具主线展开，外加一个可在线试玩的三维演示：
 
 ### 1. Recon & Security（授权范围内的资产发现）
 
 | 产品 | 定位 | 核心能力与技术栈 |
 | --- | --- | --- |
 | [**exposur**](https://github.com/YIbaikaishui/exposur) | 面向 AI Agent 的 Web 供给面发现引擎 | Go 1.23+ · 内置约 130 条高价值模式，返回 `severity / confidence / evidence / next_steps` 与 JSON Lines 输出契约，管道即用 |
-| [**basic-info-collector**](https://github.com/YIbaikaishui/basic-info-collector) | 一次命令收齐一个目标的公开事实 | Python · 网站 / DNS / Whois / IP-ASN / TLS 证书 / 手机号 / 账号存在性，统一 JSON 输出；零 API key，105 条测试覆盖 |
+| [**basic-info-collector**](https://github.com/YIbaikaishui/basic-info-collector) | 一次命令收齐一个目标的公开事实 | Python · v1.4.0 · 网站 / DNS 与邮件安全评级 / WHOIS / IP-ASN / TLS 套件 / 技术指纹 / 31 省 ICP / 联系方式 / 账号探测，派生确定性风险信号，输出统一 JSON 或中文 Markdown 尽调报告，内置 `doctor` 诊断；零 API key，410 条离线测试 |
 
 > **安全边界**：`exposur` 与 `basic-info-collector` 仅限用于你拥有合法授权的目标（授权渗透测试、自有资产盘点），严禁对未授权目标使用；两者都只做公开信息聚合，不含泄露库、暴力破解与验证码绕过。
 
@@ -87,12 +87,20 @@
 
 ---
 
+### 5. Interactive Web / Demos（浏览器里直接体验）
+
+| 产品 | 定位 | 核心能力与技术栈 |
+| --- | --- | --- |
+| [**tidal-arena**](https://github.com/YIbaikaishui/tidal-arena) · [在线试玩](https://yibaikaishui.github.io/tidal-arena/) | 潮汐场 · 8 万人专业足球场的 WebGL 三维演示 | three.js · 纯静态无构建步骤，8 万真实生成坐席、鞍面悬浮屋盖与昼夜光照，含第一人称漫游、疏散演练与建筑徽章任务 |
+
+---
+
 ## Try in 30 Seconds
 
 ```bash
-# 收集一个域名的公开事实（JSON 直接进管道）
-pip install requests python-whois
-python cli.py collect dns example.com
+# 一条命令安装为 Agent Skill 并生成尽调报告
+npx skills add YIbaikaishui/basic-info-collector
+python scripts/cli.py collect dossier example.com --format md
 
 # 快速体验 FastAPI 模块化脚手架
 pip install fastgen-cli
@@ -101,6 +109,7 @@ uvx fastgen-cli make module
 
 - **Agent 安全盘点**：查看 [exposur](https://github.com/YIbaikaishui/exposur) 的 JSON Lines 输出契约
 - **代理池面板**：`cp config.example.yaml config.yaml && docker compose up -d`（见 [PoolX](https://github.com/YIbaikaishui/PoolX)）
+- **三维演示**：[tidal-arena](https://yibaikaishui.github.io/tidal-arena/) —— 纯静态 WebGL 足球场，打开浏览器即玩
 
 ---
 
