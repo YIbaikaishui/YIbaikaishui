@@ -48,7 +48,7 @@
 ### [shotgraph](https://github.com/YIbaikaishui/shotgraph) · 编排 Harness
 
 <p>
-  <img src="https://img.shields.io/badge/shotgraph-v0.1.0-171817?style=flat-square&labelColor=d8ff47" alt="shotgraph v0.1.0" />
+  <a href="https://www.npmjs.com/package/shotgraph"><img src="https://img.shields.io/npm/v/shotgraph?style=flat-square&label=shotgraph&labelColor=d8ff47&color=171817" alt="shotgraph on npm: v0.1.0" /></a>
   <img src="https://img.shields.io/badge/TypeScript-LangGraph-171817?style=flat-square&labelColor=b8c9ff" alt="TypeScript, LangGraph" />
   <img src="https://img.shields.io/badge/Model-BYO%20%C2%B7%204%20Ports-171817?style=flat-square&labelColor=5eead4" alt="BYO model, four ports" />
   <img src="https://img.shields.io/badge/License-MIT-171817?style=flat-square&labelColor=fbbf24" alt="MIT License" />
@@ -65,7 +65,7 @@
 ### [omniweave](https://github.com/YIbaikaishui/omniweave) · 多模态 Provider SDK
 
 <p>
-  <img src="https://img.shields.io/badge/omniweave-v0.1.0-171817?style=flat-square&labelColor=d8ff47" alt="omniweave v0.1.0" />
+  <a href="https://www.npmjs.com/package/omniweave"><img src="https://img.shields.io/npm/v/omniweave?style=flat-square&label=omniweave&labelColor=d8ff47&color=171817" alt="omniweave on npm: v0.1.0" /></a>
   <img src="https://img.shields.io/badge/TypeScript-Zero%20Runtime%20Deps-171817?style=flat-square&labelColor=b8c9ff" alt="TypeScript, zero runtime dependencies" />
   <img src="https://img.shields.io/badge/Providers-6%20Bundled%20%2B%20Plugins-171817?style=flat-square&labelColor=5eead4" alt="Six bundled providers plus plugins" />
   <img src="https://img.shields.io/badge/License-MIT-171817?style=flat-square&labelColor=fbbf24" alt="MIT License" />
@@ -180,6 +180,10 @@ YIBAIKAISHUI · tools with a machine-readable contract
 ## Try in 30 Seconds
 
 ```bash
+# 从 npm 安装正式发布版本（v0.1.0，ESM + CJS）
+npm install shotgraph
+npm install omniweave
+
 # shotgraph：从源码离线跑通 4 种生产模式 + QA 门禁与有界返工（无需 API key）
 git clone https://github.com/YIbaikaishui/shotgraph.git && cd shotgraph
 npm install && npm run demo
