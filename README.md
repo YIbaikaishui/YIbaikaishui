@@ -82,7 +82,7 @@
 
 | 产品 | 定位 | 核心能力与技术栈 |
 | --- | --- | --- |
-| [**fastgen-cli**](https://github.com/YIbaikaishui/fastgen-cli) | NestJS 风格的 FastAPI 模块管理器 | Rust · 支持 `pip install fastgen-cli` / `uvx fastgen-cli make module`，管理垂直切片模块与自动路由挂载 |
+| [**fastgen-cli**](https://github.com/YIbaikaishui/fastgen-cli) | FastAPI 官方推荐目录结构的脚手架 CLI | Rust · 默认生成扁平 `app/`（`main/dependencies/routers/models/schemas`），支持 `make router / schema / resource`，保留 `--style modular` 兼容旧项目 |
 | [**springboot-generator-cli**](https://github.com/YIbaikaishui/springboot-generator-cli) | 编译安全、AI 友好的 Spring Boot 脚手架 | TypeScript · 面向 Spring Boot 3.5.x / Java 21，内置 DDD 与 Modulith 目录规范及可安装 Codex Skill |
 
 ---
@@ -102,9 +102,9 @@
 npx skills add YIbaikaishui/basic-info-collector
 python scripts/cli.py collect dossier example.com --format md
 
-# 快速体验 FastAPI 模块化脚手架
+# 快速体验 FastAPI 官方目录结构脚手架
 pip install fastgen-cli
-uvx fastgen-cli make module
+uvx fastgen-cli new demo && uvx fastgen-cli make router items
 ```
 
 - **Agent 安全盘点**：查看 [exposur](https://github.com/YIbaikaishui/exposur) 的 JSON Lines 输出契约
