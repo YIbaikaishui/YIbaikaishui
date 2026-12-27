@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 580" width="1040" height="580" role="img" aria-labelledby="diagram-title diagram-desc">
+  <title id="diagram-title">shotgraph × omniweave — one pipeline, two layers</title>
+  <desc id="diagram-desc">shotgraph, the orchestration harness, plans and materializes an AI video node graph and gates it with five hard-coded QA rules plus a bounded rework loop. omniweave, the multimodal provider SDK, executes each materialized image, video or audio generation node with declarative fallback chains, async submit-poll-cancel, budget guardrails and usage accounting. Zero hard dependency: pair them on demand.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#8c959f"/></marker>
+  </defs>
+  <rect x="1" y="1" width="1038" height="578" rx="20" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5"/>
+  <g font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+    <text x="36.0" y="54.0" font-size="27" fill="#171817" font-weight="700" letter-spacing="-0.2">One pipeline, two layers</text>
+    <text x="1004.0" y="52.0" font-size="15" fill="#57606a" text-anchor="end">optional pairing · zero hard dependency</text>
+  </g>
+  <g font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+    <rect x="32" y="88" width="976" height="206" rx="18" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.5"/>
+    <rect x="60" y="103" width="5" height="28" rx="2.5" fill="#3f6212"/>
+    <text x="78.0" y="126.0" font-size="29" fill="#171817" font-weight="700" letter-spacing="-0.3">shotgraph</text>
+    <rect x="237.2" y="104" width="223.0" height="28" rx="14" fill="#d8ff47"/>
+    <text x="348.7" y="122.6" font-size="12.5" fill="#171817" font-weight="700" text-anchor="middle" letter-spacing="1.1">ORCHESTRATION HARNESS</text>
+    <text x="980.0" y="125.0" font-size="15" fill="#57606a" text-anchor="end">TypeScript · LangGraph · v0.1.0</text>
+    <text x="60.0" y="162.0" font-size="17.5" fill="#171817">Decides what to produce — and whether it passes.</text>
+    <rect x="60.0" y="182" width="131.6" height="52" rx="11" fill="#ffffff" stroke="#d0d7de" stroke-width="1.3"/>
+    <text x="79.0" y="204.0" font-size="15" fill="#3f6212" font-weight="700" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace">plan()</text>
+    <text x="79.0" y="223.0" font-size="12.5" fill="#57606a">3 state machines</text>
+    <line x1="200.6" y1="208" x2="228.1" y2="208" stroke="#8c959f" stroke-width="1.6" stroke-linecap="round" marker-end="url(#arrow)"/>
+    <rect x="239.1" y="182" width="182.9" height="52" rx="11" fill="#ffffff" stroke="#d0d7de" stroke-width="1.3"/>
+    <text x="258.1" y="204.0" font-size="15" fill="#3f6212" font-weight="700" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace">materialize</text>
+    <text x="258.1" y="223.0" font-size="12.5" fill="#57606a">character cards + @图片N</text>
+    <line x1="431.0" y1="208" x2="458.5" y2="208" stroke="#8c959f" stroke-width="1.6" stroke-linecap="round" marker-end="url(#arrow)"/>
+    <rect x="469.5" y="182" width="260.5" height="52" rx="11" fill="#ffffff" stroke="#d0d7de" stroke-width="1.3"/>
+    <text x="488.5" y="204.0" font-size="15" fill="#3f6212" font-weight="700" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace">verifyStoryboardWorkflow</text>
+    <text x="488.5" y="223.0" font-size="12.5" fill="#57606a">5 hard-gate rules → score</text>
+    <line x1="739.0" y1="208" x2="766.5" y2="208" stroke="#8c959f" stroke-width="1.6" stroke-linecap="round" marker-end="url(#arrow)"/>
+    <rect x="777.5" y="182" width="202.5" height="52" rx="11" fill="#ffffff" stroke="#d0d7de" stroke-width="1.3"/>
+    <text x="796.5" y="204.0" font-size="15" fill="#3f6212" font-weight="700" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace">runQaReworkLoop</text>
+    <text x="796.5" y="223.0" font-size="12.5" fill="#57606a">bounded rework · maxRounds</text>
+    <text x="60.0" y="266.0" font-size="13.5" fill="#57606a">Runtime: @langchain/core · @langchain/langgraph · @langchain/langgraph-checkpoint · zod — zero vendor SDKs</text>
+  </g>
+  <g font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+    <line x1="520" y1="294" x2="520" y2="344" stroke="#8c959f" stroke-width="1.6" marker-end="url(#arrow)"/>
+    <rect x="151.4" y="305" width="737.2" height="30" rx="15" fill="#ffffff" stroke="#d0d7de" stroke-width="1.3"/>
+    <text x="520.0" y="324.8" font-size="14" fill="#24292f" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace">materialized image / video / audio nodes  →  one omniweave task per generation node</text>
+  </g>
+  <g font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+    <rect x="32" y="346" width="976" height="206" rx="18" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.5"/>
+    <rect x="60" y="361" width="5" height="28" rx="2.5" fill="#2f4bd8"/>
+    <text x="78.0" y="384.0" font-size="29" fill="#171817" font-weight="700" letter-spacing="-0.3">omniweave</text>
+    <rect x="254.2" y="362" width="235.6" height="28" rx="14" fill="#b8c9ff"/>
+    <text x="372.1" y="380.6" font-size="12.5" fill="#171817" font-weight="700" text-anchor="middle" letter-spacing="1.1">MULTIMODAL PROVIDER SDK</text>
+    <text x="980.0" y="383.0" font-size="15" fill="#57606a" text-anchor="end">TypeScript · zero runtime deps · v0.1.0</text>
+    <text x="60.0" y="420.0" font-size="17.5" fill="#171817">Runs every generation node — reliably, within budget.</text>
+    <rect x="60.0" y="440" width="165.8" height="52" rx="11" fill="#ffffff" stroke="#d0d7de" stroke-width="1.3"/>
+    <text x="79.0" y="462.0" font-size="15" fill="#2f4bd8" font-weight="700" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace">runTask()</text>
+    <text x="79.0" y="481.0" font-size="12.5" fill="#57606a">submit → poll → cancel</text>
+    <line x1="234.8" y1="466" x2="287.7" y2="466" stroke="#8c959f" stroke-width="1.6" stroke-linecap="round" marker-end="url(#arrow)"/>
+    <rect x="298.7" y="440" width="176.1" height="52" rx="11" fill="#ffffff" stroke="#d0d7de" stroke-width="1.3"/>
+    <text x="317.7" y="462.0" font-size="15" fill="#2f4bd8" font-weight="700" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace">ProviderChain</text>
+    <text x="317.7" y="481.0" font-size="12.5" fill="#57606a">declarative fallback chain</text>
+    <line x1="483.8" y1="466" x2="536.7" y2="466" stroke="#8c959f" stroke-width="1.6" stroke-linecap="round" marker-end="url(#arrow)"/>
+    <rect x="547.7" y="440" width="173.0" height="52" rx="11" fill="#ffffff" stroke="#d0d7de" stroke-width="1.3"/>
+    <text x="566.7" y="462.0" font-size="15" fill="#2f4bd8" font-weight="700" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace">UsageRecorder</text>
+    <text x="566.7" y="481.0" font-size="12.5" fill="#57606a">cost &amp; usage accounting</text>
+    <line x1="729.7" y1="466" x2="782.7" y2="466" stroke="#8c959f" stroke-width="1.6" stroke-linecap="round" marker-end="url(#arrow)"/>
+    <rect x="793.7" y="440" width="186.3" height="52" rx="11" fill="#ffffff" stroke="#d0d7de" stroke-width="1.3"/>
+    <text x="812.7" y="462.0" font-size="15" fill="#2f4bd8" font-weight="700" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace">readUpstreamJson</text>
+    <text x="812.7" y="481.0" font-size="12.5" fill="#57606a">HTML 200 / empty → error</text>
+    <text x="60.0" y="524.0" font-size="13.5" fill="#57606a">6 bundled adapters (Ark · Wanx · LLMS.BEST · Agnes · SenseNova · MiniMax TTS) + defineProvider plugins</text>
+  </g>
+</svg>
